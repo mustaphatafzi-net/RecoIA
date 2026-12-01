@@ -22,6 +22,7 @@ public class UserMapper {
         return user;
     }
 
+    //réponse d'inscription
     public UserResponse toResponse(User user) {
         return new UserResponse(
                 user.getId(),
@@ -31,6 +32,7 @@ public class UserMapper {
                 user.getRole());
     }
 
+    //compte + token → réponse de connexion
     // token : fabrique par le service (JwtService)
     public AuthResponse toAuthResponse(User user, String token) {
         return new AuthResponse(

@@ -37,11 +37,18 @@ public class JwtAuthenticationFilter implements GlobalFilter, Ordered {
     }
 
     @Override
+    public int getOrder() {
+        return -1; // avant les autres filtres, donc avant StripPrefix
+    }
+
+    @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
         //http://localhost:8080/api/catalog/courses
         ServerHttpRequest original = exchange.getRequest(); //la requête complète, en lecture seule
         String path = original.getURI().getPath(); //"/api/catalog/courses"
         HttpMethod method = original.getMethod(); //Get exemple
+
+
 
         // 0. Securite : on supprime X-User-Id / X-User-Role envoyes par le client.
         //    Seule la gateway a le droit de les remplir.
@@ -53,6 +60,7 @@ public class JwtAuthenticationFilter implements GlobalFilter, Ordered {
                 .build();
 
         // 1. Routes publiques : pas besoin de token
+        // POST /api/auth/login  POST /api/auth/register
         if (isPublic(path, method)) {
             return chain.filter(exchange.mutate().request(clean).build());
         }
@@ -67,14 +75,16 @@ public class JwtAuthenticationFilter implements GlobalFilter, Ordered {
         // 3. Verifier la signature et la date d'expiration
         Claims claims;
         try {
+            //vérifie la signature avec notre clé secrète » (la même que celle de l'auth-service)
             claims = Jwts.parser().verifyWith(key).build()
-                    .parseSignedClaims(token).getPayload();
+                    //ouvre le token et contrôle la signature et la date d'expiration
+                    .parseSignedClaims(token).getPayload(); //rend le contenu : sub, email, role. C'est ça qu'on appelle claims
         } catch (JwtException | IllegalArgumentException e) {
             return reject(exchange, HttpStatus.UNAUTHORIZED, "Token invalide ou expire");
         }
 
-        String userId = claims.getSubject(); //1
-        String role = claims.get("role", String.class); //ADMIN
+        String userId = claims.getSubject();  // "5"
+        String role = claims.get("role", String.class); //STUDENT
 
         // 4. Routes reservees aux ADMIN
         if (requiresAdmin(path, method) && !"ADMIN".equals(role)) {
@@ -117,8 +127,5 @@ public class JwtAuthenticationFilter implements GlobalFilter, Ordered {
         return response.writeWith(Mono.just(buffer));
     }
 
-    @Override
-    public int getOrder() {
-        return -1; // avant les autres filtres, donc avant StripPrefix
-    }
+
 }

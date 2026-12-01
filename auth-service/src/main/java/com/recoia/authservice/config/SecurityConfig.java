@@ -6,6 +6,7 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.web.SecurityFilterChain;
 
+//dire à Spring Security de nous laisser tranquilles
 @Configuration
 public class SecurityConfig {
 
@@ -13,8 +14,9 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                .csrf(AbstractHttpConfigurer::disable)
+                .csrf(AbstractHttpConfigurer::disable) //on désactive la protection CSRF.
+                //toute requête est autorisée
                 .authorizeHttpRequests(auth -> auth.anyRequest().permitAll());
-        return http.build();
+        return http.build(); //construit et rend la règle
     }
 }

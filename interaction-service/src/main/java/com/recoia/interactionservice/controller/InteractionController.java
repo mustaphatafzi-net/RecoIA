@@ -86,6 +86,7 @@ public class InteractionController {
     public List<CourseCountResponse> getTopViewed(@RequestHeader("X-User-Role") String role,
                                                   @RequestParam(defaultValue = "5") int limit) {
         requireAdmin(role);
+        checkLimit(limit);
         return interactionService.getTopViewed(limit);
     }
 
@@ -93,7 +94,14 @@ public class InteractionController {
     public List<CourseCountResponse> getTopFavorited(@RequestHeader("X-User-Role") String role,
                                                      @RequestParam(defaultValue = "5") int limit) {
         requireAdmin(role);
+        checkLimit(limit);
         return interactionService.getTopFavorited(limit);
+    }
+
+    private void checkLimit(int limit) {
+        if (limit < 1 || limit > 100) {
+            throw new IllegalArgumentException("limit doit etre compris entre 1 et 100");
+        }
     }
 
     private void requireAdmin(String role) {

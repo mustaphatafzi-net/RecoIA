@@ -1,0 +1,34 @@
+enum CourseLevel {
+    BEGINNER
+    INTERMEDIATE
+    ADVANCED
+}
+
+enum CourseFormat {
+    ONLINE
+    ONSITE
+    HYBRID
+}
+
+type Course {
+    id: ID!
+    title: String
+    description: String
+    imageUrl: String
+    level: CourseLevel
+    durationHours: Int
+    provider: String
+    format: CourseFormat
+    language: String
+    averageRating: Float
+    ratingCount: Int
+    active: Boolean
+    categoryId: ID
+    categoryName: String
+}
+
+type Query {
+    # chaque filtre est optionnel : sans filtre, on recoit tous les cours
+    courses(keyword: String, level: CourseLevel, categoryId: ID): [Course!]!
+    course(id: ID!): Course
+}

@@ -50,6 +50,9 @@ public class RecommendationController {
         if (!"ADMIN".equals(role)) {
             throw new ForbiddenException("Acces reserve aux administrateurs");
         }
+        if (limit < 1 || limit > 100) {
+            throw new IllegalArgumentException("limit doit etre compris entre 1 et 100");
+        }
         return recommendationService.getStats(limit);
     }
 }

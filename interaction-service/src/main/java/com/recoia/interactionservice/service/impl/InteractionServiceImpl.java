@@ -21,6 +21,61 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
+/**
+ * ===== MEMO : CE QUE FAIT interaction-service (10 fonctionnalites) =====
+ *
+ * Idee : garder la trace de ce que les etudiants FONT avec les cours
+ * (noter, mettre en favori, consulter) et en tirer des chiffres.
+ * On ne garde que des NUMEROS (userId, courseId) : aucune verification
+ * aupres des autres services.
+ *
+ * D'ou viennent les informations (le controller les lit) :
+ *   userId   <- en-tete X-User-Id   (ecrit par la gateway a partir du token)
+ *   courseId <- l'adresse           (@PathVariable)
+ *   contenu  <- le corps JSON       (RatingRequest : score + comment)
+ *
+ * ---- LES 5 RECETTES ----
+ *
+ * A. TROUVER OU CREER (une seule ligne par etudiant et par cours)
+ *    - rateCourse  : cherche la note ; si elle existe on la corrige
+ *                    (score + comment), sinon on en cree une. -> RatingResponse
+ *    - addFavorite : cherche le favori ; s'il existe on le renvoie tel quel
+ *                    (pas de doublon), sinon on le cree.      -> FavoriteResponse
+ *
+ * B. TOUJOURS CREER (chaque ouverture compte)
+ *    - recordView  : une nouvelle ligne a chaque consultation, sans chercher.
+ *
+ * C. LISTER "LES MIENS" (findByUserId -> mapper -> liste)
+ *    - getMyRatings, getMyFavorites
+ *    - getMyViews  : trie de la plus recente a la plus ancienne
+ *
+ * D. SUPPRIMER
+ *    - removeFavorite : supprime la ligne (etudiant, cours) ; pas d'erreur
+ *                       si elle n'existait pas. Reponse 204, sans corps.
+ *
+ * E. CALCULER (reserve ADMIN pour les classements, verifie dans le controller)
+ *    - getCourseStats : 4 questions aux repositories (moyenne arrondie a
+ *                       2 decimales, nb de notes, de favoris, de vues)
+ *                       puis on assemble CourseStatsResponse.
+ *                       Aucune note -> moyenne 0.0.
+ *    - getTopViewed / getTopFavorited : classement des cours (group by +
+ *                       count dans le repository). PageRequest.of(0, limit)
+ *                       = les "limit" premiers (5 par defaut).
+ *
+ * ---- A SE RAPPELER ----
+ *  - @Transactional        : methodes qui ECRIVENT (tout ou rien)
+ *  - readOnly = true       : methodes qui LISENT seulement
+ *  - Note / Favori         : uniques par (user_id, course_id) -> contrainte en base
+ *  - Consultation          : PAS unique -> c'est ce qu'on compte pour les classements
+ *  - Les dates (createdAt, updatedAt, viewedAt) sont remplies par l'entite
+ *    (@PrePersist / @PreUpdate), jamais par le client ni par le service.
+ *  - Le mapper recopie seulement entite -> DTO de reponse.
+ *    CourseStatsResponse et CourseCountResponse n'en ont pas besoin.
+ *
+ * ---- POUR AJOUTER UNE FONCTIONNALITE ----
+ *  entite -> repository -> DTO -> (mapper) -> methode ici + interface
+ *  InteractionService -> route dans InteractionController.
+ */
 @Service
 @RequiredArgsConstructor
 public class InteractionServiceImpl implements InteractionService {

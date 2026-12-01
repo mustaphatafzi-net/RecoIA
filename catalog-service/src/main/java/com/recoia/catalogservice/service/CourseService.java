@@ -2,12 +2,16 @@ package com.recoia.catalogservice.service;
 
 import com.recoia.catalogservice.dto.CourseRequest;
 import com.recoia.catalogservice.dto.CourseResponse;
+import com.recoia.catalogservice.model.enums.CourseLevel;
 
 import java.util.List;
 
 public interface CourseService {
 
     List<CourseResponse> findAll(String keyword);
+
+    // recherche multicritere (utilisee par GraphQL) : chaque filtre est optionnel
+    List<CourseResponse> search(String keyword, CourseLevel level, Long categoryId);
 
     CourseResponse findById(Long id);
 

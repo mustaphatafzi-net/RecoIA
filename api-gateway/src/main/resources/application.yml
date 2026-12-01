@@ -12,6 +12,14 @@ spring:
     gateway:
       server:
         webflux:
+          globalcors:
+            cors-configurations:
+              '[/**]':
+                allowedOrigins:
+                  - "http://localhost:4200"
+                allowedMethods: "*"
+                allowedHeaders: "*"
+                maxAge: 3600
           routes:
             - id: catalog-service
               uri: lb://catalog-service

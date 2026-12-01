@@ -21,7 +21,7 @@ public class StudentServiceImpl implements StudentService {
     private final StudentMapper studentMapper;
 
     // @Transactional est necessaire : les interets et competences sont charges a la demande (LAZY),
-    // il faut que la transaction soit ouverte pendant toResponse
+    // il faut que la transactio n soit ouverte pendant toResponse
     @Override
     @Transactional(readOnly = true)
     public StudentResponse getMyProfile(Long userId) {

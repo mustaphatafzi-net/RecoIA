@@ -27,6 +27,25 @@ public class AuthServiceImpl implements AuthService {
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
 
+    // Travail commun a register et createAdmin : seul le role change
+    private UserResponse createUser(RegisterRequest request, Role role) {
+        // 1. l'email est-il deja pris ?
+        if (userRepository.existsByEmail(request.email())) {
+            throw new EmailAlreadyUsedException(request.email());
+        }
+
+        // 2. chiffrer le mot de passe
+        String passwordHash = passwordEncoder.encode(request.password());
+
+        // 3. fabriquer le User avec le role recu
+        User user = userMapper.toEntity(request, passwordHash, role);
+
+        // 4. sauvegarder, puis 5. repondre sans le mot de passe
+        User saved = userRepository.save(user);
+        return userMapper.toResponse(saved);
+    }
+
+
     // Inscription publique : le role est TOUJOURS STUDENT
     @Override
     public UserResponse register(RegisterRequest request) {
@@ -36,6 +55,7 @@ public class AuthServiceImpl implements AuthService {
     // Reserve aux admins (la verification se fait dans le controller)
     @Override
     public UserResponse createAdmin(RegisterRequest request) {
+
         return createUser(request, Role.ADMIN);
     }
 
@@ -64,21 +84,5 @@ public class AuthServiceImpl implements AuthService {
         return userMapper.toAuthResponse(user, token);
     }
 
-    // Travail commun a register et createAdmin : seul le role change
-    private UserResponse createUser(RegisterRequest request, Role role) {
-        // 1. l'email est-il deja pris ?
-        if (userRepository.existsByEmail(request.email())) {
-            throw new EmailAlreadyUsedException(request.email());
-        }
 
-        // 2. chiffrer le mot de passe
-        String passwordHash = passwordEncoder.encode(request.password());
-
-        // 3. fabriquer le User avec le role recu
-        User user = userMapper.toEntity(request, passwordHash, role);
-
-        // 4. sauvegarder, puis 5. repondre sans le mot de passe
-        User saved = userRepository.save(user);
-        return userMapper.toResponse(saved);
-    }
 }

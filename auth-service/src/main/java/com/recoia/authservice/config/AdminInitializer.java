@@ -9,12 +9,15 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.core.annotation.Order;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 @Slf4j
-@Component
-@RequiredArgsConstructor
+@Component //Spring crée cet objet lui-même
+@Order(1)    // l'admin doit etre cree en premier : il prend l'id 1
+@RequiredArgsConstructor  //le constructeur qui reçoit les 3 outils (final)
+//exécute ma méthode run une fois, juste après le démarrage complet de l'application
 public class AdminInitializer implements CommandLineRunner {
 
     private final UserRepository userRepository;

@@ -20,6 +20,8 @@ public interface FavoriteRepository extends JpaRepository<Favorite, Long> {
     void deleteByUserIdAndCourseId(Long userId, Long courseId);
 
     // classement des cours les plus mis en favori
+    // Elle donne le classement des cours les plus mis en favori, avec le nombre de favoris de chacun.
+
     @Query("select new com.recoia.interactionservice.dto.CourseCountResponse(f.courseId, count(f)) "
             + "from Favorite f group by f.courseId order by count(f) desc")
     List<CourseCountResponse> findTopFavorited(Pageable pageable);

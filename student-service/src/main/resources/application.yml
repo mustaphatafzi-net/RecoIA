@@ -4,6 +4,9 @@ server:
 spring:
   application:
     name: student-service
+  grpc:
+    server:
+      port: 9083   # port gRPC (le REST reste sur 8083)
   config:
     import: configserver:http://localhost:8888
   datasource:

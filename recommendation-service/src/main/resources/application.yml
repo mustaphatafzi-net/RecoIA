@@ -17,3 +17,9 @@ eureka:
   client:
     service-url:
       defaultZone: http://localhost:8761/eureka
+
+# adresse du serveur gRPC de student-service
+student:
+  grpc:
+    host: localhost
+    port: 9083

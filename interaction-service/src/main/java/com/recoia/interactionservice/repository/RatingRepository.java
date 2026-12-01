@@ -17,6 +17,10 @@ public interface RatingRepository extends JpaRepository<Rating, Long> {
     long countByCourseId(Long courseId);
 
     // null s'il n'y a aucune note pour ce cours
+
+    // @Query("select  <QUOI>  from  <Classe> <surnom>  where  <CONDITION>")
+    // <TypeDuRésultat> nomDeLaMéthode(@Param("trou") <Type> paramètre);
+
     @Query("select avg(r.score) from Rating r where r.courseId = :courseId")
     Double averageScoreByCourseId(@Param("courseId") Long courseId);
 }

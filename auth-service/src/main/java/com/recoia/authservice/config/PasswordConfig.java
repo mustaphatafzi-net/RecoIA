@@ -14,3 +14,5 @@ public class PasswordConfig {
         return new BCryptPasswordEncoder();
     }
 }
+//encode("Password123") → $2a$10$k3Zx...
+//matches("Password123", "$2a$10$k3Zx...") → true
