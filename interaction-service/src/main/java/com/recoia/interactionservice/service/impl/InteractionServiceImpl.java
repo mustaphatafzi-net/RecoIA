@@ -14,7 +14,9 @@ import com.recoia.interactionservice.repository.CourseViewRepository;
 import com.recoia.interactionservice.repository.FavoriteRepository;
 import com.recoia.interactionservice.repository.RatingRepository;
 import com.recoia.interactionservice.service.InteractionService;
+import com.recoia.interactionservice.service.RatingChangedEvent;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -84,6 +86,7 @@ public class InteractionServiceImpl implements InteractionService {
     private final FavoriteRepository favoriteRepository;
     private final CourseViewRepository courseViewRepository;
     private final InteractionMapper mapper;
+    private final ApplicationEventPublisher events;
 
     // ---------- notes ----------
 
@@ -100,13 +103,23 @@ public class InteractionServiceImpl implements InteractionService {
                 });
         rating.setScore(request.score());
         rating.setComment(request.comment());
-        return mapper.toResponse(ratingRepository.save(rating));
+        Rating saved = ratingRepository.save(rating);
+        // RatingSyncService previendra catalog-service une fois la transaction validee
+        events.publishEvent(new RatingChangedEvent(courseId));
+        return mapper.toResponse(saved);
     }
 
     @Override
     @Transactional(readOnly = true)
     public List<RatingResponse> getMyRatings(Long userId) {
         return ratingRepository.findByUserId(userId).stream().map(mapper::toResponse).toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<RatingResponse> getCourseRatings(Long courseId) {
+        return ratingRepository.findByCourseIdOrderByUpdatedAtDesc(courseId)
+                .stream().map(mapper::toResponse).toList();
     }
 
     // ---------- favoris ----------

@@ -1,5 +1,6 @@
 package com.recoia.recommendationservice.engine;
 
+import com.recoia.recommendationservice.ai.AiMatch;
 import com.recoia.recommendationservice.client.dto.*;
 import com.recoia.recommendationservice.model.Recommendation;
 
@@ -17,6 +18,7 @@ public record ScoringInput(
         List<FavoriteData> favorites,
         List<ViewData> views,
         List<Recommendation> history,                     // recommandations deja acceptees / refusees
-        Set<Long> excludedCourseIds                       // cours a ne pas proposer
+        Set<Long> excludedCourseIds,                      // cours a ne pas proposer
+        AiMatch aiMatch                                   // reponse de l'IA, ou null (plan B : calcul sans IA)
 ) {
 }

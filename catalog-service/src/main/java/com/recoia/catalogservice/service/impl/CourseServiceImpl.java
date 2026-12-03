@@ -80,6 +80,13 @@ public class CourseServiceImpl implements CourseService {
         courseRepository.delete(course);
     }
 
+    @Override
+    public void updateRatingSummary(Long id, Double averageRating, Integer ratingCount) {
+        Course course = getCourse(id);
+        course.setAverageRating(averageRating);
+        course.setRatingCount(ratingCount);
+        courseRepository.save(course);
+    }
 
     private Category getCategory(Long categoryId) {
         if (categoryId == null) return null;

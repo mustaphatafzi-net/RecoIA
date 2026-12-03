@@ -14,6 +14,7 @@ public record RecommendationResponse(
         String level,
         Double score,
         String reason,
+        Integer aiScore,          // note de l'IA sur 20, null si calcule sans IA
         RecommendationStatus status,
         String feedbackReason,
         LocalDateTime createdAt

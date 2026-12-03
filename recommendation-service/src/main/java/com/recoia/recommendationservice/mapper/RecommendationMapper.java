@@ -19,6 +19,7 @@ public class RecommendationMapper {
                 course == null ? null : course.level(),
                 rec.getScore(),
                 rec.getReason(),
+                rec.getAiScore(),
                 rec.getStatus(),
                 rec.getFeedbackReason(),
                 rec.getCreatedAt());

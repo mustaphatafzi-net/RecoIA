@@ -77,6 +77,12 @@ public class InteractionController {
 
     // ---------- statistiques ----------
 
+    // GET /interactions/courses/5/ratings : les avis (note + commentaire) de tous les etudiants
+    @GetMapping("/courses/{courseId}/ratings")
+    public List<RatingResponse> getCourseRatings(@PathVariable Long courseId) {
+        return interactionService.getCourseRatings(courseId);
+    }
+
     @GetMapping("/courses/{courseId}/stats")
     public CourseStatsResponse getCourseStats(@PathVariable Long courseId) {
         return interactionService.getCourseStats(courseId);

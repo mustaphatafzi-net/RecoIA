@@ -59,6 +59,11 @@ public class JwtAuthenticationFilter implements GlobalFilter, Ordered {
                 })
                 .build();
 
+        // 0 bis. Routes internes (appels entre microservices) : jamais accessibles depuis l'exterieur
+        if (path.startsWith("/api/catalog/internal/")) {
+            return reject(exchange, HttpStatus.FORBIDDEN, "Route interne");
+        }
+
         // 1. Routes publiques : pas besoin de token
         // POST /api/auth/login  POST /api/auth/register
         if (isPublic(path, method)) {
@@ -102,6 +107,10 @@ public class JwtAuthenticationFilter implements GlobalFilter, Ordered {
     private boolean isPublic(String path, HttpMethod method) {
         if (HttpMethod.OPTIONS.equals(method)) {
             return true; // requetes de pre-verification du navigateur (CORS)
+        }
+        // images des cours : une balise <img> ne peut pas envoyer de token
+        if (HttpMethod.GET.equals(method) && path.startsWith("/api/catalog/images/")) {
+            return true;
         }
         return HttpMethod.POST.equals(method)
                 && (path.equals("/api/auth/login") || path.equals("/api/auth/register"));

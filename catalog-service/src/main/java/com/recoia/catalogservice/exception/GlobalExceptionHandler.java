@@ -6,6 +6,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
 import java.util.Map;
 
@@ -34,6 +35,13 @@ public class GlobalExceptionHandler {
                 .map(error -> error.getDefaultMessage())
                 .orElse("Donnees invalides");
         return Map.of("error", message);
+    }
+
+    // image plus lourde que spring.servlet.multipart.max-file-size -> 413
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    @ResponseStatus(HttpStatus.PAYLOAD_TOO_LARGE)
+    public Map<String, String> handleTooLarge(MaxUploadSizeExceededException e) {
+        return Map.of("error", "Fichier trop lourd (5 Mo maximum)");
     }
 
     // JSON illisible ou valeur d'enum inconnue -> 400

@@ -1,5 +1,6 @@
 package com.recoia.recommendationservice.engine;
 
+import com.recoia.recommendationservice.ai.AiMatch;
 import com.recoia.recommendationservice.client.dto.*;
 import com.recoia.recommendationservice.model.Recommendation;
 import com.recoia.recommendationservice.model.enums.RecommendationStatus;
@@ -11,25 +12,34 @@ import java.util.stream.Collectors;
 /**
  * Le moteur de recommandation : il donne a chaque cours une note sur 100.
  *
- *   Critere                                         Points max
- *   1. Centre d'interet (categorie choisie)             35
- *   2. Prerequis deja maitrises                         15
- *   3. Nouvelles competences a acquerir                 10
- *   4. Niveau du cours adapte au parcours               15
- *   5. Activite (notes, favoris, consultations)         15
- *   6. Retour (recommandations acceptees / refusees)    10
+ *   Critere                                         Sans IA   Avec IA
+ *   1. Centre d'interet (categorie choisie)             35        25
+ *   2. Prerequis deja maitrises                         15        12
+ *   3. Nouvelles competences a acquerir                 10         8
+ *   4. Niveau du cours adapte au parcours               15        15
+ *   5. Activite (notes, favoris, consultations)         15        12
+ *   6. Retour (recommandations acceptees / refusees)    10         8
+ *   7. IA : le cours correspond a l'objectif ecrit       -        20
+ *                                                      ---       ---
+ *                                                      100       100
+ *
+ * "Avec IA" quand Gemini a repondu, "Sans IA" sinon (pas d'objectif, pas de cle, pas d'internet...).
  */
 @Component
 public class ScoringEngine {
 
-    static final double W_INTEREST = 35;
-    static final double W_PREREQUISITES = 15;
-    static final double W_NEW_SKILLS = 10;
-    static final double W_LEVEL = 15;
-    static final double W_ACTIVITY = 15;
-    static final double W_FEEDBACK = 10;
+    /** Les points maximum de chaque question. */
+    record Weights(double interest, double prerequisites, double newSkills, double level,
+                   double activity, double feedback, double ai) {
+    }
+
+    static final Weights WITHOUT_AI = new Weights(35, 15, 10, 15, 15, 10, 0);
+    static final Weights WITH_AI = new Weights(25, 12, 8, 15, 12, 8, 20);
 
     public List<ScoredCourse> score(ScoringInput in) {
+        AiMatch ai = in.aiMatch();
+        Weights w = ai == null ? WITHOUT_AI : WITH_AI;
+
         Map<Long, CourseData> coursesById = in.courses().stream()
                 .collect(Collectors.toMap(CourseData::id, c -> c, (a, b) -> a));
 
@@ -50,8 +60,20 @@ public class ScoringEngine {
             }
             List<String> reasons = new ArrayList<>();
 
+            // 7. IA (calculee en premier pour que sa raison s'affiche en premier)
+            Integer aiScore = null;
+            double aiPoints = 0;
+            if (ai != null) {
+                aiScore = ai.scoreOf(course.id());
+                aiPoints = w.ai() * aiScore / AiMatch.MAX_SCORE;
+                if (aiScore >= 14) {
+                    reasons.add(ai.keywords().isEmpty() ? "correspond à votre objectif professionnel (IA)"
+                            : "correspond à votre objectif professionnel (IA : " + String.join(", ", ai.keywords()) + ")");
+                }
+            }
+
             // 1. centre d'interet
-            double interest = interests.contains(course.categoryId()) ? W_INTEREST : 0;
+            double interest = interests.contains(course.categoryId()) ? w.interest() : 0;
             if (interest > 0) {
                 reasons.add("correspond à votre centre d'intérêt « " + course.categoryName() + " »");
             }
@@ -65,14 +87,14 @@ public class ScoringEngine {
 
             double prerequisiteRatio = prerequisites.isEmpty() ? 1.0
                     : (double) prerequisites.stream().filter(studentSkills::contains).count() / prerequisites.size();
-            double prerequisitePoints = W_PREREQUISITES * prerequisiteRatio;
+            double prerequisitePoints = w.prerequisites() * prerequisiteRatio;
             if (!prerequisites.isEmpty() && prerequisiteRatio == 1.0) {
                 reasons.add("vous maîtrisez déjà les prérequis");
             }
 
             double newRatio = outcomes.isEmpty() ? 0
                     : (double) outcomes.stream().filter(id -> !studentSkills.contains(id)).count() / outcomes.size();
-            double newSkillPoints = W_NEW_SKILLS * newRatio;
+            double newSkillPoints = w.newSkills() * newRatio;
             if (newRatio >= 0.5 && !studentSkills.isEmpty()) {
                 reasons.add("vous apprendra de nouvelles compétences");
             }
@@ -81,7 +103,7 @@ public class ScoringEngine {
             double levelPoints = 0;
             if (studentRank >= 0) {
                 double diff = Math.abs(studentRank - courseRank(course.level()));
-                levelPoints = W_LEVEL * (1 - Math.min(diff, 2.0) / 2.0);
+                levelPoints = w.level() * (1 - Math.min(diff, 2.0) / 2.0);
                 if (levelPoints >= 11) {
                     reasons.add("niveau adapté à votre parcours");
                 }
@@ -91,25 +113,26 @@ public class ScoringEngine {
             double categoryActivity = activity.getOrDefault(course.categoryId(), 0.0);
             double activityPoints = 0;
             if (categoryActivity > 0 && maxActivity > 0) {
-                activityPoints = W_ACTIVITY * Math.min(categoryActivity / maxActivity, 1.0);
+                activityPoints = w.activity() * Math.min(categoryActivity / maxActivity, 1.0);
                 reasons.add("proche des cours que vous avez appréciés");
             } else if (categoryActivity < 0) {
-                activityPoints = -W_ACTIVITY / 2;
+                activityPoints = -w.activity() / 2;
             }
 
-            // 6. retour de l'etudiant
+            // 6. retour de l'etudiant : chaque acceptee (- refusee) vaut la moitie du maximum
             double categoryFeedback = feedback.getOrDefault(course.categoryId(), 0.0);
-            double feedbackPoints = Math.max(-W_FEEDBACK, Math.min(W_FEEDBACK, categoryFeedback * 5));
+            double feedbackPoints = Math.max(-w.feedback(), Math.min(w.feedback(), categoryFeedback * w.feedback() / 2));
             if (feedbackPoints > 0) {
                 reasons.add("similaire à des recommandations que vous avez acceptées");
             }
 
-            double total = interest + prerequisitePoints + newSkillPoints + levelPoints + activityPoints + feedbackPoints;
+            double total = interest + prerequisitePoints + newSkillPoints + levelPoints + activityPoints + feedbackPoints
+                    + aiPoints;
             total = Math.round(Math.max(0, Math.min(100, total)) * 10) / 10.0;
 
             String reason = reasons.isEmpty() ? "Cours populaire du catalogue"
                     : capitalize(String.join(" · ", reasons));
-            result.add(new ScoredCourse(course, total, reason));
+            result.add(new ScoredCourse(course, total, reason, aiScore));
         }
         return result;
     }

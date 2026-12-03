@@ -20,4 +20,7 @@ public interface CourseService {
     CourseResponse update(Long id, CourseRequest request);
 
     void delete(Long id);
+
+    // appele par interaction-service : la moyenne et le nombre de notes sont calcules la-bas
+    void updateRatingSummary(Long id, Double averageRating, Integer ratingCount);
 }

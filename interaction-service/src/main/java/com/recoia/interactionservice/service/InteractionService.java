@@ -14,6 +14,7 @@ public interface InteractionService {
     // notes : cree la note ou la modifie si l'etudiant avait deja note ce cours
     RatingResponse rateCourse(Long userId, Long courseId, RatingRequest request);
     List<RatingResponse> getMyRatings(Long userId);
+    List<RatingResponse> getCourseRatings(Long courseId);
 
     // favoris
     FavoriteResponse addFavorite(Long userId, Long courseId);

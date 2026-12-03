@@ -5,10 +5,14 @@ spring:
   application:
     name: catalog-service
   datasource:
-    url: jdbc:h2:mem:catalogdb
+    url: jdbc:h2:mem:catalogdb;DB_CLOSE_DELAY=-1   # garder la base tant que le service tourne
   h2:
     console:
       enabled: true
+  servlet:
+    multipart:
+      max-file-size: 5MB        # taille max d'une image envoyee par l'admin
+      max-request-size: 6MB
   jpa:
     show-sql: true              # affiche le SQL généré dans la console
     hibernate:

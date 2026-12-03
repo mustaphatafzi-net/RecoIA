@@ -7,7 +7,7 @@ spring:
   config:
     import: configserver:http://localhost:8888
   datasource:
-    url: jdbc:h2:mem:recommendationdb
+    url: jdbc:h2:mem:recommendationdb;DB_CLOSE_DELAY=-1   # garder la base tant que le service tourne
   jpa:
     show-sql: true
     hibernate:
@@ -23,3 +23,12 @@ student:
   grpc:
     host: localhost
     port: 9083
+
+# IA : Gemini (Google). La cle n'est JAMAIS ecrite ici : elle vient de la variable d'environnement GEMINI_API_KEY.
+# Sans cle (ou si Gemini ne repond pas), le score est calcule comme avant (6 questions) : c'est le plan B.
+gemini:
+  api-key: ${GEMINI_API_KEY:}
+  # on essaie les modeles dans l'ordre : si le 1er est surcharge (503) ou trop lent, on passe au suivant
+  models: gemini-3.5-flash-lite,gemini-flash-lite-latest
+  url: https://generativelanguage.googleapis.com/v1beta/models
+  timeout-seconds: 8

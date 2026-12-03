@@ -1,5 +1,7 @@
 package com.recoia.recommendationservice.service.impl;
 
+import com.recoia.recommendationservice.ai.AiMatch;
+import com.recoia.recommendationservice.ai.AiMatchService;
 import com.recoia.recommendationservice.client.CatalogClient;
 import com.recoia.recommendationservice.client.CatalogSnapshot;
 import com.recoia.recommendationservice.client.InteractionClient;
@@ -40,6 +42,7 @@ public class RecommendationServiceImpl implements RecommendationService {
     private final CatalogClient catalogClient;
     private final ScoringEngine engine;
     private final RecommendationMapper mapper;
+    private final AiMatchService aiMatchService;
 
     @Override
     @Transactional
@@ -60,15 +63,19 @@ public class RecommendationServiceImpl implements RecommendationService {
         ratings.forEach(r -> excluded.add(r.courseId()));
         history.forEach(r -> excluded.add(r.getCourseId()));
 
-        // 3) noter tous les cours et garder les meilleurs
+        // 3) l'IA lit l'objectif professionnel (null si pas d'objectif / pas de Gemini => calcul sans IA)
+        AiMatch aiMatch = aiMatchService.match(profile == null ? null : profile.professionalGoal(), catalog)
+                .orElse(null);
+
+        // 4) noter tous les cours et garder les meilleurs
         ScoringInput input = new ScoringInput(profile, catalog.courses().values(), catalog.skillsByCourse(),
-                ratings, favorites, views, history, excluded);
+                ratings, favorites, views, history, excluded, aiMatch);
         List<ScoredCourse> top = engine.score(input).stream()
                 .sorted(Comparator.comparingDouble(ScoredCourse::score).reversed())
                 .limit(size)
                 .toList();
 
-        // 4) enregistrer : on met a jour les recommandations en attente, on retire les anciennes
+        // 5) enregistrer : on met a jour les recommandations en attente, on retire les anciennes
         List<Recommendation> pending = repository.findByUserIdAndStatus(userId, RecommendationStatus.PENDING);
         Map<Long, Recommendation> pendingByCourse = pending.stream()
                 .collect(Collectors.toMap(Recommendation::getCourseId, r -> r, (a, b) -> a));
@@ -86,6 +93,7 @@ public class RecommendationServiceImpl implements RecommendationService {
             }
             rec.setScore(scored.score());
             rec.setReason(scored.reason());
+            rec.setAiScore(scored.aiScore());
             responses.add(mapper.toResponse(repository.save(rec), scored.course()));
         }
         return responses;

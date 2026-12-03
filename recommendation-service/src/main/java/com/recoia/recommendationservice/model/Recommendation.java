@@ -35,6 +35,9 @@ public class Recommendation {
     @Column(length = 1000)
     private String reason;
 
+    // note de l'IA sur 20 (null si le score a ete calcule sans IA)
+    private Integer aiScore;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private RecommendationStatus status = RecommendationStatus.PENDING;

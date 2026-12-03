@@ -41,7 +41,8 @@ public class AuthController {
             //si l'en-tête est absent, ne plante pas : role vaut null
             @RequestHeader(value = "X-User-Role", required = false) String role,
 
-            @Valid @RequestBody RegisterRequest request) {
+            @Valid @RequestBody RegisterRequest request)
+    {
         if (!"ADMIN".equals(role)) { //si le rôle n'est pas ADMIN (ou absent)
             throw new ForbiddenException();
         }
