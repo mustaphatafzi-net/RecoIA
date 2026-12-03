@@ -78,7 +78,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"firstName\": \"Lina\",\n  \"lastName\": \"Test\",\n  \"email\": \"lina@recoia.com\",\n  \"password\": \"Password123\"\n}",
+              "raw": "{\n  \"firstName\": \"Lina\",\n  \"lastName\": \"Test\",\n  \"email\": \"lina.benali@recoia.com\",\n  \"password\": \"Password123\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -127,7 +127,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"lina@recoia.com\",\n  \"password\": \"Password123\"\n}",
+              "raw": "{\n  \"email\": \"lina.benali@recoia.com\",\n  \"password\": \"Password123\"\n}",
               "options": {
                 "raw": {
                   "language": "json"

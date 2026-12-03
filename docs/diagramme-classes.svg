@@ -1,0 +1,255 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2010 800" width="2010" height="800" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs>
+  <marker id="arrow-enum" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#c2410c" stroke-width="1.5"/></marker>
+  <marker id="arrow-sync" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+  <marker id="diamond" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="14" markerHeight="10" orient="auto-start-reverse"><path d="M1,5 L7,1 L13,5 L7,9 z" fill="#334155"/></marker>
+</defs>
+<rect width="2010" height="800" fill="#ffffff"/>
+<text x="1005" y="38" text-anchor="middle" font-size="24" fill="#0f172a">RecoIA — Diagramme de classes (aligné sur le code)</text>
+<rect x="14" y="72" width="245" height="469" rx="14" fill="#faf5ff" stroke="#7c3aed" stroke-width="2"/>
+<text x="136.5" y="98" text-anchor="middle" font-size="17" fill="#0f172a">auth-service</text>
+<rect x="314" y="72" width="442" height="580" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="535" y="98" text-anchor="middle" font-size="17" fill="#0f172a">student-service</text>
+<rect x="764" y="72" width="605" height="689" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="1066.5" y="98" text-anchor="middle" font-size="17" fill="#0f172a">catalog-service</text>
+<rect x="1454" y="72" width="245" height="556" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+<text x="1576.5" y="98" text-anchor="middle" font-size="17" fill="#0f172a">interaction-service</text>
+<rect x="1729" y="72" width="258" height="486" rx="14" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+<text x="1858" y="98" text-anchor="middle" font-size="17" fill="#0f172a">recommendation-service</text>
+<path d="M471.8,220 L439.5,330" fill="none" stroke="#334155" stroke-width="1.6" marker-start="url(#diamond)"/>
+<text x="487.8" y="236" font-size="11" fill="#334155" text-anchor="start">1</text>
+<text x="445.5" y="324" font-size="11" fill="#334155" text-anchor="start">0..*</text>
+<text x="463.65" y="279" font-size="11" fill="#64748b" text-anchor="start">interests</text>
+<path d="M554.2,220 L644.5,330" fill="none" stroke="#334155" stroke-width="1.6" marker-start="url(#diamond)"/>
+<text x="570.2" y="236" font-size="11" fill="#334155" text-anchor="start">1</text>
+<text x="650.5" y="324" font-size="11" fill="#334155" text-anchor="start">0..*</text>
+<text x="607.35" y="279" font-size="11" fill="#64748b" text-anchor="start">skills</text>
+<path d="M940,132.45 L1010,136.2" fill="none" stroke="#334155" stroke-width="1.6" />
+<text x="958" y="126.44999999999999" font-size="11" fill="#334155" text-anchor="middle">0..1</text>
+<text x="992" y="130.2" font-size="11" fill="#334155" text-anchor="middle">0..*</text>
+<text x="975" y="150.325" font-size="11" fill="#64748b" text-anchor="middle">category</text>
+<path d="M949,553 L980,553 L980,363 L1010,363" fill="none" stroke="#334155" stroke-width="1.6" />
+<text x="965" y="547" font-size="11" fill="#334155" text-anchor="middle">0..*</text>
+<text x="1000" y="357" font-size="11" fill="#334155" text-anchor="middle">1</text>
+<text x="974" y="458" font-size="11" fill="#64748b" text-anchor="end">course</text>
+<path d="M869.5,520 L865,413" fill="none" stroke="#334155" stroke-width="1.6" />
+<text x="885.5" y="536" font-size="11" fill="#334155" text-anchor="start">0..*</text>
+<text x="871" y="407" font-size="11" fill="#334155" text-anchor="start">1</text>
+<text x="875.25" y="470.5" font-size="11" fill="#64748b" text-anchor="start">skill</text>
+<path d="M136.5,305 L136.5,372.5 L150,372.5 L150,440" fill="none" stroke="#c2410c" stroke-width="1.3" stroke-dasharray="2 4" marker-end="url(#arrow-enum)"/>
+<path d="M410,205 L326,205 L326,484 L420,484 L420,500" fill="none" stroke="#c2410c" stroke-width="1.3" stroke-dasharray="2 4" marker-end="url(#arrow-enum)"/>
+<path d="M644.5,413 L644.5,456.5 L655,456.5 L655,500" fill="none" stroke="#c2410c" stroke-width="1.3" stroke-dasharray="2 4" marker-end="url(#arrow-enum)"/>
+<path d="M1076.6,390 L1076.6,445 L1085,445 L1085,500" fill="none" stroke="#c2410c" stroke-width="1.3" stroke-dasharray="2 4" marker-end="url(#arrow-enum)"/>
+<path d="M1259.75,390 L1259.75,445 L1250,445 L1250,500" fill="none" stroke="#c2410c" stroke-width="1.3" stroke-dasharray="2 4" marker-end="url(#arrow-enum)"/>
+<path d="M869.5,586 L869.5,623 L865,623 L865,660" fill="none" stroke="#c2410c" stroke-width="1.3" stroke-dasharray="2 4" marker-end="url(#arrow-enum)"/>
+<path d="M1858,322 L1858,381 L1866,381 L1866,440" fill="none" stroke="#c2410c" stroke-width="1.3" stroke-dasharray="2 4" marker-end="url(#arrow-enum)"/>
+<path d="M1480,498.8 L1411.5,498.8 L1411.5,298.20000000000005 L1343,298.20000000000005" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-sync)"/>
+<rect x="1365.5" y="372.5" width="92" height="48" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1"/>
+<text x="1411.5" y="387.5" font-size="11" fill="#d97706" text-anchor="middle">synchro notes</text>
+<text x="1411.5" y="401.5" font-size="11" fill="#d97706" text-anchor="middle">moyenne + nb</text>
+<text x="1411.5" y="415.5" font-size="11" fill="#d97706" text-anchor="middle">REST interne</text>
+<g>
+<rect x="40" y="120" width="193" height="185" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+<rect x="40" y="120" width="193" height="24" fill="#7c3aed"/>
+<text x="136.5" y="136.5" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">User</text>
+<text x="49" y="160" font-size="12" fill="#1e293b">id: Long</text>
+<text x="49" y="177" font-size="12" fill="#1e293b">firstName: String</text>
+<text x="49" y="194" font-size="12" fill="#1e293b">lastName: String</text>
+<text x="49" y="211" font-size="12" fill="#1e293b">email: String {unique}</text>
+<text x="49" y="228" font-size="12" fill="#1e293b">passwordHash: String</text>
+<text x="49" y="245" font-size="12" fill="#1e293b">role: Role</text>
+<text x="49" y="262" font-size="12" fill="#1e293b">enabled: Boolean</text>
+<text x="49" y="279" font-size="12" fill="#1e293b">createdAt: LocalDateTime</text>
+<text x="49" y="296" font-size="12" fill="#1e293b">lastLoginAt: LocalDateTime</text>
+</g>
+<g>
+<rect x="75" y="440" width="150" height="81" fill="#fff7ed" stroke="#c2410c" stroke-width="1.4"/>
+<text x="150" y="452" text-anchor="middle" font-size="11" fill="#0f172a">«enumeration»</text>
+<rect x="75" y="455" width="150" height="24" fill="#c2410c"/>
+<text x="150" y="471.5" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Role</text>
+<text x="84" y="495" font-size="12" fill="#1e293b">STUDENT</text>
+<text x="84" y="512" font-size="12" fill="#1e293b">ADMIN</text>
+</g>
+<g>
+<rect x="410" y="120" width="206" height="100" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+<rect x="410" y="120" width="206" height="24" fill="#2563eb"/>
+<text x="513" y="136.5" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">StudentProfile</text>
+<text x="419" y="160" font-size="12" fill="#1e293b">id: Long</text>
+<text x="419" y="177" font-size="12" fill="#1e293b">userId: Long {unique}<tspan fill="#7c3aed" font-style="italic" font-size="11"> → User</tspan></text>
+<text x="419" y="194" font-size="12" fill="#1e293b">academicLevel: AcademicLevel</text>
+<text x="419" y="211" font-size="12" fill="#1e293b">professionalGoal: String</text>
+</g>
+<g>
+<rect x="340" y="330" width="199" height="66" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+<rect x="340" y="330" width="199" height="24" fill="#2563eb"/>
+<text x="439.5" y="346.5" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">StudentInterest</text>
+<text x="349" y="370" font-size="12" fill="#1e293b">id: Long</text>
+<text x="349" y="387" font-size="12" fill="#1e293b">categoryId: Long<tspan fill="#16a34a" font-style="italic" font-size="11"> → Category</tspan></text>
+</g>
+<g>
+<rect x="565" y="330" width="159" height="83" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+<rect x="565" y="330" width="159" height="24" fill="#2563eb"/>
+<text x="644.5" y="346.5" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">StudentSkill</text>
+<text x="574" y="370" font-size="12" fill="#1e293b">id: Long</text>
+<text x="574" y="387" font-size="12" fill="#1e293b">skillId: Long<tspan fill="#16a34a" font-style="italic" font-size="11"> → Skill</tspan></text>
+<text x="574" y="404" font-size="12" fill="#1e293b">level: SkillLevel</text>
+</g>
+<g>
+<rect x="345" y="500" width="150" height="132" fill="#fff7ed" stroke="#c2410c" stroke-width="1.4"/>
+<text x="420" y="512" text-anchor="middle" font-size="11" fill="#0f172a">«enumeration»</text>
+<rect x="345" y="515" width="150" height="24" fill="#c2410c"/>
+<text x="420" y="531.5" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">AcademicLevel</text>
+<text x="354" y="555" font-size="12" fill="#1e293b">LICENCE_1</text>
+<text x="354" y="572" font-size="12" fill="#1e293b">LICENCE_2</text>
+<text x="354" y="589" font-size="12" fill="#1e293b">LICENCE_3</text>
+<text x="354" y="606" font-size="12" fill="#1e293b">MASTER_1</text>
+<text x="354" y="623" font-size="12" fill="#1e293b">MASTER_2</text>
+</g>
+<g>
+<rect x="580" y="500" width="150" height="115" fill="#fff7ed" stroke="#c2410c" stroke-width="1.4"/>
+<text x="655" y="512" text-anchor="middle" font-size="11" fill="#0f172a">«enumeration»</text>
+<rect x="580" y="515" width="150" height="24" fill="#c2410c"/>
+<text x="655" y="531.5" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">SkillLevel</text>
+<text x="589" y="555" font-size="12" fill="#1e293b">BEGINNER</text>
+<text x="589" y="572" font-size="12" fill="#1e293b">INTERMEDIATE</text>
+<text x="589" y="589" font-size="12" fill="#1e293b">ADVANCED</text>
+<text x="589" y="606" font-size="12" fill="#1e293b">EXPERT</text>
+</g>
+<g>
+<rect x="790" y="120" width="150" height="83" fill="#ffffff" stroke="#16a34a" stroke-width="1.4"/>
+<rect x="790" y="120" width="150" height="24" fill="#16a34a"/>
+<text x="865" y="136.5" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Category</text>
+<text x="799" y="160" font-size="12" fill="#1e293b">id: Long</text>
+<text x="799" y="177" font-size="12" fill="#1e293b">name: String</text>
+<text x="799" y="194" font-size="12" fill="#1e293b">description: String</text>
+</g>
+<g>
+<rect x="790" y="330" width="150" height="83" fill="#ffffff" stroke="#16a34a" stroke-width="1.4"/>
+<rect x="790" y="330" width="150" height="24" fill="#16a34a"/>
+<text x="865" y="346.5" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Skill</text>
+<text x="799" y="370" font-size="12" fill="#1e293b">id: Long</text>
+<text x="799" y="387" font-size="12" fill="#1e293b">name: String</text>
+<text x="799" y="404" font-size="12" fill="#1e293b">description: String</text>
+</g>
+<g>
+<rect x="790" y="520" width="159" height="66" fill="#ffffff" stroke="#16a34a" stroke-width="1.4"/>
+<rect x="790" y="520" width="159" height="24" fill="#16a34a"/>
+<text x="869.5" y="536.5" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">CourseSkill</text>
+<text x="799" y="560" font-size="12" fill="#1e293b">id: Long</text>
+<text x="799" y="577" font-size="12" fill="#1e293b">type: CourseSkillType</text>
+</g>
+<g>
+<rect x="790" y="660" width="150" height="81" fill="#fff7ed" stroke="#c2410c" stroke-width="1.4"/>
+<text x="865" y="672" text-anchor="middle" font-size="11" fill="#0f172a">«enumeration»</text>
+<rect x="790" y="675" width="150" height="24" fill="#c2410c"/>
+<text x="865" y="691.5" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">CourseSkillType</text>
+<text x="799" y="715" font-size="12" fill="#1e293b">PREREQUISITE</text>
+<text x="799" y="732" font-size="12" fill="#1e293b">LEARNING_OUTCOME</text>
+</g>
+<g>
+<rect x="1010" y="120" width="333" height="270" fill="#ffffff" stroke="#16a34a" stroke-width="1.4"/>
+<rect x="1010" y="120" width="333" height="24" fill="#16a34a"/>
+<text x="1176.5" y="136.5" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Course</text>
+<text x="1019" y="160" font-size="12" fill="#1e293b">id: Long</text>
+<text x="1019" y="177" font-size="12" fill="#1e293b">title: String</text>
+<text x="1019" y="194" font-size="12" fill="#1e293b">description: String (≤ 2000)</text>
+<text x="1019" y="211" font-size="12" fill="#1e293b">imageUrl: String<tspan fill="#16a34a" font-style="italic" font-size="11"> (URL ou /api/catalog/images/…)</tspan></text>
+<text x="1019" y="228" font-size="12" fill="#1e293b">level: CourseLevel</text>
+<text x="1019" y="245" font-size="12" fill="#1e293b">durationHours: Integer</text>
+<text x="1019" y="262" font-size="12" fill="#1e293b">provider: String</text>
+<text x="1019" y="279" font-size="12" fill="#1e293b">format: CourseFormat</text>
+<text x="1019" y="296" font-size="12" fill="#1e293b">language: String</text>
+<text x="1019" y="313" font-size="12" fill="#1e293b">averageRating: Double<tspan fill="#d97706" font-style="italic" font-size="11"> ⇠ calculé depuis Rating</tspan></text>
+<text x="1019" y="330" font-size="12" fill="#1e293b">ratingCount: Integer<tspan fill="#d97706" font-style="italic" font-size="11"> ⇠ calculé depuis Rating</tspan></text>
+<text x="1019" y="347" font-size="12" fill="#1e293b">active: Boolean</text>
+<text x="1019" y="364" font-size="12" fill="#1e293b">createdAt: LocalDateTime</text>
+<text x="1019" y="381" font-size="12" fill="#1e293b">updatedAt: LocalDateTime</text>
+</g>
+<g>
+<rect x="1010" y="500" width="150" height="98" fill="#fff7ed" stroke="#c2410c" stroke-width="1.4"/>
+<text x="1085" y="512" text-anchor="middle" font-size="11" fill="#0f172a">«enumeration»</text>
+<rect x="1010" y="515" width="150" height="24" fill="#c2410c"/>
+<text x="1085" y="531.5" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">CourseLevel</text>
+<text x="1019" y="555" font-size="12" fill="#1e293b">BEGINNER</text>
+<text x="1019" y="572" font-size="12" fill="#1e293b">INTERMEDIATE</text>
+<text x="1019" y="589" font-size="12" fill="#1e293b">ADVANCED</text>
+</g>
+<g>
+<rect x="1175" y="500" width="150" height="98" fill="#fff7ed" stroke="#c2410c" stroke-width="1.4"/>
+<text x="1250" y="512" text-anchor="middle" font-size="11" fill="#0f172a">«enumeration»</text>
+<rect x="1175" y="515" width="150" height="24" fill="#c2410c"/>
+<text x="1250" y="531.5" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">CourseFormat</text>
+<text x="1184" y="555" font-size="12" fill="#1e293b">ONLINE</text>
+<text x="1184" y="572" font-size="12" fill="#1e293b">ONSITE</text>
+<text x="1184" y="589" font-size="12" fill="#1e293b">HYBRID</text>
+</g>
+<g>
+<rect x="1480" y="120" width="193" height="117" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
+<rect x="1480" y="120" width="193" height="24" fill="#d97706"/>
+<text x="1576.5" y="136.5" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">CourseView</text>
+<text x="1489" y="160" font-size="12" fill="#1e293b">id: Long</text>
+<text x="1489" y="177" font-size="12" fill="#1e293b">userId: Long<tspan fill="#7c3aed" font-style="italic" font-size="11"> → User</tspan></text>
+<text x="1489" y="194" font-size="12" fill="#1e293b">courseId: Long<tspan fill="#16a34a" font-style="italic" font-size="11"> → Course</tspan></text>
+<text x="1489" y="211" font-size="12" fill="#1e293b">viewedAt: LocalDateTime</text>
+<text x="1489" y="228" font-size="11.5" font-style="italic" fill="#475569">plusieurs lignes possibles</text>
+</g>
+<g>
+<rect x="1480" y="280" width="186" height="117" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
+<rect x="1480" y="280" width="186" height="24" fill="#d97706"/>
+<text x="1573" y="296.5" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Favorite</text>
+<text x="1489" y="320" font-size="12" fill="#1e293b">id: Long</text>
+<text x="1489" y="337" font-size="12" fill="#1e293b">userId: Long<tspan fill="#7c3aed" font-style="italic" font-size="11"> → User</tspan></text>
+<text x="1489" y="354" font-size="12" fill="#1e293b">courseId: Long<tspan fill="#16a34a" font-style="italic" font-size="11"> → Course</tspan></text>
+<text x="1489" y="371" font-size="12" fill="#1e293b">createdAt: LocalDateTime</text>
+<text x="1489" y="388" font-size="11.5" font-style="italic" fill="#475569">unique (userId, courseId)</text>
+</g>
+<g>
+<rect x="1480" y="440" width="186" height="168" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
+<rect x="1480" y="440" width="186" height="24" fill="#d97706"/>
+<text x="1573" y="456.5" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Rating</text>
+<text x="1489" y="480" font-size="12" fill="#1e293b">id: Long</text>
+<text x="1489" y="497" font-size="12" fill="#1e293b">userId: Long<tspan fill="#7c3aed" font-style="italic" font-size="11"> → User</tspan></text>
+<text x="1489" y="514" font-size="12" fill="#1e293b">courseId: Long<tspan fill="#16a34a" font-style="italic" font-size="11"> → Course</tspan></text>
+<text x="1489" y="531" font-size="12" fill="#1e293b">score: Integer (1 à 5)</text>
+<text x="1489" y="548" font-size="12" fill="#1e293b">comment: String (≤ 1000)</text>
+<text x="1489" y="565" font-size="12" fill="#1e293b">createdAt: LocalDateTime</text>
+<text x="1489" y="582" font-size="12" fill="#1e293b">updatedAt: LocalDateTime</text>
+<text x="1489" y="599" font-size="11.5" font-style="italic" fill="#475569">unique (userId, courseId)</text>
+</g>
+<g>
+<rect x="1755" y="120" width="206" height="202" fill="#ffffff" stroke="#db2777" stroke-width="1.4"/>
+<rect x="1755" y="120" width="206" height="24" fill="#db2777"/>
+<text x="1858" y="136.5" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Recommendation</text>
+<text x="1764" y="160" font-size="12" fill="#1e293b">id: Long</text>
+<text x="1764" y="177" font-size="12" fill="#1e293b">userId: Long<tspan fill="#7c3aed" font-style="italic" font-size="11"> → User</tspan></text>
+<text x="1764" y="194" font-size="12" fill="#1e293b">courseId: Long<tspan fill="#16a34a" font-style="italic" font-size="11"> → Course</tspan></text>
+<text x="1764" y="211" font-size="12" fill="#1e293b">score: Double (0 à 100)</text>
+<text x="1764" y="228" font-size="12" fill="#1e293b">reason: String</text>
+<text x="1764" y="245" font-size="12" fill="#1e293b">status: RecommendationStatus</text>
+<text x="1764" y="262" font-size="12" fill="#1e293b">feedbackReason: String</text>
+<text x="1764" y="279" font-size="12" fill="#1e293b">createdAt: LocalDateTime</text>
+<text x="1764" y="296" font-size="12" fill="#1e293b">feedbackAt: LocalDateTime</text>
+<text x="1764" y="313" font-size="11.5" font-style="italic" fill="#475569">unique (userId, courseId)</text>
+</g>
+<g>
+<rect x="1790" y="440" width="152" height="98" fill="#fff7ed" stroke="#c2410c" stroke-width="1.4"/>
+<text x="1866" y="452" text-anchor="middle" font-size="11" fill="#0f172a">«enumeration»</text>
+<rect x="1790" y="455" width="152" height="24" fill="#c2410c"/>
+<text x="1866" y="471.5" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">RecommendationStatus</text>
+<text x="1799" y="495" font-size="12" fill="#1e293b">PENDING</text>
+<text x="1799" y="512" font-size="12" fill="#1e293b">ACCEPTED</text>
+<text x="1799" y="529" font-size="12" fill="#1e293b">REJECTED</text>
+</g>
+<rect x="1440" y="660" width="555" height="130" fill="#ffffff" stroke="#334155"/>
+<text x="1452" y="680" font-size="13" font-weight="700" fill="#0f172a">Légende</text>
+<line x1="1452" y1="698" x2="1484" y2="698" stroke="#334155" stroke-width="1.6"/>
+<text x="1496" y="702" font-size="12" fill="#1e293b">Trait plein : relation JPA/Hibernate (même service, même base)</text>
+<path d="M1452,718 L1460,713 L1468,718 L1460,723 z" fill="#334155"/><line x1="1468" y1="718" x2="1484" y2="718" stroke="#334155" stroke-width="1.6"/>
+<text x="1496" y="722" font-size="12" fill="#1e293b">Losange plein : composition (cascade ALL + orphanRemoval)</text>
+<text x="1452" y="742" font-size="12" font-style="italic" fill="#7c3aed">→ User</text>
+<text x="1496" y="742" font-size="12" fill="#1e293b">→ Cible : simple identifiant vers un autre service (pas de clé étrangère)</text>
+<line x1="1452" y1="758" x2="1484" y2="758" stroke="#c2410c" stroke-width="1.3" stroke-dasharray="2 4"/>
+<text x="1496" y="762" font-size="12" fill="#1e293b">Pointillé orange : le champ utilise l'énumération</text>
+<line x1="1452" y1="778" x2="1484" y2="778" stroke="#d97706" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="1496" y="782" font-size="12" fill="#1e293b">Tirets ambre : valeur recopiée d'un service à l'autre</text>
+</svg>

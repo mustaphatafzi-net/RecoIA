@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1050" width="1800" height="1050" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs>
+  <marker id="arrow-rest" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+  <marker id="arrow-grpc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9333ea"/></marker>
+  <marker id="arrow-gql" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e10098"/></marker>
+  <marker id="arrow-eureka" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0891b2"/></marker>
+  <marker id="arrow-config" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+  <marker id="arrow-front" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dd0031"/></marker>
+  <marker id="arrow-interaction" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+  <marker id="arrow-ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a73e8"/></marker>
+</defs>
+<rect width="1800" height="1050" fill="#ffffff"/>
+<text x="900" y="38" font-size="24" fill="#0f172a" text-anchor="middle" font-weight="400">RecoIA — Architecture (frontend + microservices + IA)</text>
+<rect x="546" y="56" width="708" height="162" rx="16" fill="#fff1f2" stroke="#dd0031" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="560" y="62" width="680" height="142" rx="12" fill="#ffffff" stroke="#dd0031" stroke-width="2"/>
+<path d="M560,74 a12,12 0 0 1 12,-12 h656 a12,12 0 0 1 12,12 v22 h-680 z" fill="#dd0031"/>
+<text x="572" y="85" font-size="15" fill="#fff" text-anchor="start" font-weight="700">Frontend Angular 21</text>
+<text x="1228" y="85" font-size="12" fill="#fff" text-anchor="end" font-weight="600">navigateur · http://localhost:4200</text>
+<text x="574" y="116" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">Pages étudiant : Pour vous · Catalogue · Fiche cours (avis) · Favoris · Profil</text>
+<text x="574" y="133" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">Pages admin : Tableau de bord · Gestion des cours (CRUD + téléversement d'image)</text>
+<text x="574" y="150" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">core/ : AuthService (JWT dans localStorage) · authInterceptor (Bearer) · guards par rôle</text>
+<text x="574" y="167" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">core/api.services.ts : 1 service par microservice · shared/ : 8 composants réutilisables</text>
+<rect x="572" y="180" width="40.4" height="17" rx="8.5" fill="#334155"/>
+<text x="592.2" y="193" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">REST</text>
+<rect x="618.4" y="180" width="60.199999999999996" height="17" rx="8.5" fill="#e10098"/>
+<text x="648.5" y="193" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">GraphQL</text>
+<rect x="684.5999999999999" y="180" width="60.199999999999996" height="17" rx="8.5" fill="#ea580c"/>
+<text x="714.6999999999999" y="193" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">signals</text>
+<rect x="750.8" y="180" width="93.19999999999999" height="17" rx="8.5" fill="#0d9488"/>
+<text x="797.4" y="193" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">lazy loading</text>
+<rect x="560" y="290" width="680" height="128" rx="12" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+<path d="M560,302 a12,12 0 0 1 12,-12 h656 a12,12 0 0 1 12,12 v22 h-680 z" fill="#0f172a"/>
+<text x="572" y="313" font-size="15" fill="#fff" text-anchor="start" font-weight="700">API Gateway</text>
+<text x="1228" y="313" font-size="12" fill="#fff" text-anchor="end" font-weight="600">Spring Cloud Gateway · :8080</text>
+<text x="574" y="344" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">JwtAuthenticationFilter : vérifie le JWT puis ajoute X-User-Id / X-User-Role</text>
+<text x="574" y="361" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">ADMIN requis : écriture du catalogue, /api/auth/admins · CORS : localhost:4200</text>
+<text x="574" y="378" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">Public : login, register, GET images · Refusé : /api/catalog/internal/**</text>
+<rect x="572" y="394" width="152.6" height="17" rx="8.5" fill="#0891b2"/>
+<text x="648.3" y="407" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">routes lb:// (Eureka)</text>
+<rect x="730.6" y="394" width="80" height="17" rx="8.5" fill="#b91c1c"/>
+<text x="770.6" y="407" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">filtre JWT</text>
+<path d="M900,218 L900,288" fill="none" stroke="#dd0031" stroke-width="2.2" marker-end="url(#arrow-front)"/>
+<rect x="40" y="290" width="400" height="128" rx="12" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+<path d="M40,302 a12,12 0 0 1 12,-12 h376 a12,12 0 0 1 12,12 v22 h-400 z" fill="#0891b2"/>
+<text x="52" y="313" font-size="15" fill="#fff" text-anchor="start" font-weight="700">Eureka (discovery-server)</text>
+<text x="428" y="313" font-size="12" fill="#fff" text-anchor="end" font-weight="600">:8761</text>
+<text x="54" y="344" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">Annuaire : chaque service s'y enregistre</text>
+<text x="54" y="361" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">La gateway (lb://nom) et les clients REST/gRPC</text>
+<text x="54" y="378" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">y trouvent l'adresse des autres services</text>
+<rect x="1360" y="290" width="400" height="128" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+<path d="M1360,302 a12,12 0 0 1 12,-12 h376 a12,12 0 0 1 12,12 v22 h-400 z" fill="#64748b"/>
+<text x="1372" y="313" font-size="15" fill="#fff" text-anchor="start" font-weight="700">Config Server</text>
+<text x="1748" y="313" font-size="12" fill="#fff" text-anchor="end" font-weight="600">:8888 · mode native</text>
+<text x="1374" y="344" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">config-repo/application.yml → jwt.secret</text>
+<text x="1374" y="361" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">config-repo/auth-service.yml → compte admin</text>
+<text x="1374" y="378" font-size="11.5" fill="#475569" text-anchor="start" font-weight="400" font-style="italic">lu par : gateway, auth, student, interaction, reco</text>
+<path d="M558,350 L442,350" fill="none" stroke="#0891b2" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrow-eureka)" marker-start="url(#arrow-eureka)"/>
+<path d="M1242,350 L1358,350" fill="none" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrow-config)"/>
+<text x="40" y="278" font-size="12.5" fill="#64748b" text-anchor="start" font-weight="700">SERVICES TECHNIQUES (3) : gateway · discovery · config</text>
+<text x="40" y="466" font-size="12.5" fill="#64748b" text-anchor="start" font-weight="700">SERVICES MÉTIER (5) : chacun a sa propre base de données</text>
+<path d="M900,418 L900,478 M196,478 L1584,478" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M196,478 L196,538" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#arrow-rest)"/>
+<text x="202" y="510" font-size="11" fill="#0f172a" text-anchor="start" font-weight="600">/api/auth/**</text>
+<path d="M543,478 L543,538" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#arrow-rest)"/>
+<text x="549" y="510" font-size="11" fill="#0f172a" text-anchor="start" font-weight="600">/api/catalog/** (StripPrefix=2)</text>
+<path d="M890,478 L890,538" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#arrow-rest)"/>
+<text x="896" y="510" font-size="11" fill="#0f172a" text-anchor="start" font-weight="600">/api/interactions/**</text>
+<path d="M1237,478 L1237,538" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#arrow-rest)"/>
+<text x="1243" y="510" font-size="11" fill="#0f172a" text-anchor="start" font-weight="600">/api/recommendations/**</text>
+<path d="M1584,478 L1584,538" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#arrow-rest)"/>
+<text x="1590" y="510" font-size="11" fill="#0f172a" text-anchor="start" font-weight="600">/api/students/**</text>
+<rect x="40" y="540" width="312" height="236" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+<path d="M40,552 a12,12 0 0 1 12,-12 h288 a12,12 0 0 1 12,12 v22 h-312 z" fill="#7c3aed"/>
+<text x="52" y="563" font-size="14" fill="#fff" text-anchor="start" font-weight="700">auth-service</text>
+<text x="340" y="563" font-size="12" fill="#fff" text-anchor="end" font-weight="600">:8082</text>
+<text x="54" y="594" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">POST /auth/register · /auth/login</text>
+<text x="54" y="611" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">POST /auth/admins (ADMIN)</text>
+<text x="54" y="628" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">Mots de passe BCrypt · JWT signé</text>
+<text x="54" y="645" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">Compte admin créé au démarrage</text>
+<rect x="52" y="752" width="40.4" height="17" rx="8.5" fill="#334155"/>
+<text x="72.2" y="765" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">REST</text>
+<rect x="98.4" y="752" width="53.599999999999994" height="17" rx="8.5" fill="#0891b2"/>
+<text x="125.2" y="765" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">Eureka</text>
+<rect x="158" y="752" width="53.599999999999994" height="17" rx="8.5" fill="#64748b"/>
+<text x="184.8" y="765" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">Config</text>
+<path d="M62,681 v48 a134,7 0 0 0 268,0 v-48" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.5"/>
+<ellipse cx="196" cy="681" rx="134" ry="7" fill="#eef2f7" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="196" y="699" font-size="11.5" fill="#7c3aed" text-anchor="middle" font-weight="700">H2 · authdb</text>
+<text x="196" y="714" font-size="10.5" fill="#475569" text-anchor="middle" font-weight="400">User</text>
+<rect x="387" y="540" width="312" height="236" rx="12" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+<path d="M387,552 a12,12 0 0 1 12,-12 h288 a12,12 0 0 1 12,12 v22 h-312 z" fill="#16a34a"/>
+<text x="399" y="563" font-size="14" fill="#fff" text-anchor="start" font-weight="700">catalog-service</text>
+<text x="687" y="563" font-size="12" fill="#fff" text-anchor="end" font-weight="600">:8081</text>
+<text x="401" y="594" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">REST : cours (CRUD + import CSV/JSON)</text>
+<text x="401" y="611" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">GraphQL : courses(keyword, level, categoryId)</text>
+<text x="401" y="628" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">Images : POST /images · GET /images/{nom}</text>
+<text x="401" y="645" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">Interne : PUT /internal/courses/{id}/rating</text>
+<rect x="399" y="752" width="40.4" height="17" rx="8.5" fill="#334155"/>
+<text x="419.2" y="765" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">REST</text>
+<rect x="445.4" y="752" width="60.199999999999996" height="17" rx="8.5" fill="#e10098"/>
+<text x="475.5" y="765" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">GraphQL</text>
+<rect x="511.59999999999997" y="752" width="53.599999999999994" height="17" rx="8.5" fill="#0891b2"/>
+<text x="538.4" y="765" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">Eureka</text>
+<path d="M409,681 v48 a134,7 0 0 0 268,0 v-48" fill="#f8fafc" stroke="#16a34a" stroke-width="1.5"/>
+<ellipse cx="543" cy="681" rx="134" ry="7" fill="#eef2f7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="543" y="699" font-size="11.5" fill="#16a34a" text-anchor="middle" font-weight="700">H2 · catalogdb + uploads/</text>
+<text x="543" y="714" font-size="10.5" fill="#475569" text-anchor="middle" font-weight="400">Course · Category · Skill · CourseSkill</text>
+<rect x="734" y="540" width="312" height="236" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+<path d="M734,552 a12,12 0 0 1 12,-12 h288 a12,12 0 0 1 12,12 v22 h-312 z" fill="#d97706"/>
+<text x="746" y="563" font-size="14" fill="#fff" text-anchor="start" font-weight="700">interaction-service</text>
+<text x="1034" y="563" font-size="12" fill="#fff" text-anchor="end" font-weight="600">:8084</text>
+<text x="748" y="594" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">Notes + commentaires · favoris · vues</text>
+<text x="748" y="611" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">Avis d'un cours · stats (top vus / favoris)</text>
+<text x="748" y="628" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">RatingSyncService : après commit</text>
+<text x="748" y="645" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">+ @Scheduled toutes les 2 min</text>
+<rect x="746" y="752" width="40.4" height="17" rx="8.5" fill="#334155"/>
+<text x="766.2" y="765" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">REST</text>
+<rect x="792.4" y="752" width="53.599999999999994" height="17" rx="8.5" fill="#0891b2"/>
+<text x="819.1999999999999" y="765" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">Eureka</text>
+<rect x="852" y="752" width="53.599999999999994" height="17" rx="8.5" fill="#64748b"/>
+<text x="878.8" y="765" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">Config</text>
+<path d="M756,681 v48 a134,7 0 0 0 268,0 v-48" fill="#f8fafc" stroke="#d97706" stroke-width="1.5"/>
+<ellipse cx="890" cy="681" rx="134" ry="7" fill="#eef2f7" stroke="#d97706" stroke-width="1.5"/>
+<text x="890" y="699" font-size="11.5" fill="#d97706" text-anchor="middle" font-weight="700">H2 · interactiondb</text>
+<text x="890" y="714" font-size="10.5" fill="#475569" text-anchor="middle" font-weight="400">Rating · Favorite · CourseView</text>
+<rect x="1081" y="540" width="312" height="236" rx="12" fill="#ffffff" stroke="#db2777" stroke-width="2"/>
+<path d="M1081,552 a12,12 0 0 1 12,-12 h288 a12,12 0 0 1 12,12 v22 h-312 z" fill="#db2777"/>
+<text x="1093" y="563" font-size="14" fill="#fff" text-anchor="start" font-weight="700">recommendation-service</text>
+<text x="1381" y="563" font-size="12" fill="#fff" text-anchor="end" font-weight="600">:8085</text>
+<text x="1095" y="594" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">GET /recommendations/me : calcul</text>
+<text x="1095" y="611" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">ScoringEngine /100 : 6 critères + IA</text>
+<text x="1095" y="628" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">AiMatchService → Gemini (sinon plan B)</text>
+<text x="1095" y="645" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">Accepter / refuser · stats admin</text>
+<rect x="1093" y="752" width="40.4" height="17" rx="8.5" fill="#334155"/>
+<text x="1113.2" y="765" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">REST</text>
+<rect x="1139.4" y="752" width="86.6" height="17" rx="8.5" fill="#9333ea"/>
+<text x="1182.7" y="765" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">client gRPC</text>
+<rect x="1232" y="752" width="53.599999999999994" height="17" rx="8.5" fill="#0891b2"/>
+<text x="1258.8" y="765" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">Eureka</text>
+<path d="M1103,681 v48 a134,7 0 0 0 268,0 v-48" fill="#f8fafc" stroke="#db2777" stroke-width="1.5"/>
+<ellipse cx="1237" cy="681" rx="134" ry="7" fill="#eef2f7" stroke="#db2777" stroke-width="1.5"/>
+<text x="1237" y="699" font-size="11.5" fill="#db2777" text-anchor="middle" font-weight="700">H2 · recommendationdb</text>
+<text x="1237" y="714" font-size="10.5" fill="#475569" text-anchor="middle" font-weight="400">Recommendation</text>
+<rect x="1428" y="540" width="312" height="236" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+<path d="M1428,552 a12,12 0 0 1 12,-12 h288 a12,12 0 0 1 12,12 v22 h-312 z" fill="#2563eb"/>
+<text x="1440" y="563" font-size="14" fill="#fff" text-anchor="start" font-weight="700">student-service</text>
+<text x="1728" y="563" font-size="12" fill="#fff" text-anchor="end" font-weight="600">:8083 · gRPC :9083</text>
+<text x="1442" y="594" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">GET / PUT /students/me (profil)</text>
+<text x="1442" y="611" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">GET /students (ADMIN)</text>
+<text x="1442" y="628" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">Serveur gRPC : StudentProfileService</text>
+<text x="1442" y="645" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">  rpc GetProfile(user_id)</text>
+<rect x="1440" y="752" width="40.4" height="17" rx="8.5" fill="#334155"/>
+<text x="1460.2" y="765" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">REST</text>
+<rect x="1486.4" y="752" width="93.19999999999999" height="17" rx="8.5" fill="#9333ea"/>
+<text x="1533" y="765" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">serveur gRPC</text>
+<rect x="1585.6000000000001" y="752" width="53.599999999999994" height="17" rx="8.5" fill="#0891b2"/>
+<text x="1612.4" y="765" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">Eureka</text>
+<path d="M1450,681 v48 a134,7 0 0 0 268,0 v-48" fill="#f8fafc" stroke="#2563eb" stroke-width="1.5"/>
+<ellipse cx="1584" cy="681" rx="134" ry="7" fill="#eef2f7" stroke="#2563eb" stroke-width="1.5"/>
+<text x="1584" y="699" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="700">H2 · studentdb</text>
+<text x="1584" y="714" font-size="10.5" fill="#475569" text-anchor="middle" font-weight="400">StudentProfile · Interest · Skill</text>
+<path d="M812,778 L812,824 L621,824 L621,780" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-interaction)"/>
+<path d="M1143.4,778 L1143.4,876 L968,876 L968,780" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow-rest)"/>
+<path d="M1205.8,778 L1205.8,926 L511.8,926 L511.8,780" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow-rest)"/>
+<path d="M1315,778 L1315,824 L1584,824 L1584,780" fill="none" stroke="#9333ea" stroke-width="2.4" marker-end="url(#arrow-grpc)"/>
+<rect x="1420" y="860" width="328" height="144" rx="16" fill="none" stroke="#1a73e8" stroke-width="1.3" stroke-dasharray="6 4"/>
+<rect x="1428" y="868" width="312" height="128" rx="12" fill="#eff6ff" stroke="#1a73e8" stroke-width="2"/>
+<path d="M1428,880 a12,12 0 0 1 12,-12 h288 a12,12 0 0 1 12,12 v22 h-312 z" fill="#1a73e8"/>
+<text x="1440" y="891" font-size="14" fill="#fff" text-anchor="start" font-weight="700">Gemini (Google AI)</text>
+<text x="1728" y="891" font-size="12" fill="#fff" text-anchor="end" font-weight="600">externe · HTTPS</text>
+<text x="1442" y="922" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">Modèle : gemini-3.5-flash-lite</text>
+<text x="1442" y="939" font-size="11.5" fill="#475569" text-anchor="start" font-weight="400" font-style="italic">secours : gemini-flash-lite-latest</text>
+<text x="1442" y="956" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">Entrée : objectif pro + liste des cours</text>
+<text x="1442" y="973" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">Sortie JSON : mots-clés + note /20</text>
+<path d="M1268.2,778 L1268.2,916 L1418,916" fill="none" stroke="#1a73e8" stroke-width="2.4" marker-end="url(#arrow-ai)"/>
+<rect x="40" y="802" width="312" height="172" fill="#ffffff" stroke="#334155"/>
+<text x="52" y="822" font-size="13" fill="#0f172a" text-anchor="start" font-weight="700">Légende</text>
+<line x1="52" y1="840" x2="84" y2="840" stroke="#dd0031" stroke-width="2.2"/>
+<text x="94" y="844" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">Navigateur → gateway (JWT)</text>
+<line x1="52" y1="860" x2="84" y2="860" stroke="#0f172a" stroke-width="2.2"/>
+<text x="94" y="864" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">Gateway → service (via Eureka)</text>
+<line x1="52" y1="880" x2="84" y2="880" stroke="#334155" stroke-width="2.2"/>
+<text x="94" y="884" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">Appel REST entre services</text>
+<line x1="52" y1="900" x2="84" y2="900" stroke="#9333ea" stroke-width="2.2"/>
+<text x="94" y="904" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">Appel gRPC (protobuf, HTTP/2)</text>
+<line x1="52" y1="920" x2="84" y2="920" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6 4"/>
+<text x="94" y="924" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">Synchro des notes (REST interne)</text>
+<line x1="52" y1="940" x2="84" y2="940" stroke="#0891b2" stroke-width="2.2" stroke-dasharray="6 4"/>
+<text x="94" y="944" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">Découverte / configuration</text>
+<line x1="52" y1="960" x2="84" y2="960" stroke="#1a73e8" stroke-width="2.2"/>
+<text x="94" y="964" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">Appel HTTPS vers l'IA Gemini</text>
+<rect x="912" y="240.5" width="374.64000000000004" height="19.5" rx="5" fill="#ffffff" stroke="#dd0031" stroke-width="1"/>
+<text x="1099.32" y="255" font-size="11.5" fill="#dd0031" text-anchor="middle" font-weight="600">HTTP/JSON · Authorization: Bearer &lt;JWT&gt; · REST + GraphQL</text>
+<rect x="445.96" y="329.5" width="108.08000000000001" height="18.5" rx="5" fill="#ffffff" stroke="#0891b2" stroke-width="1"/>
+<text x="500" y="343" font-size="10.5" fill="#0891b2" text-anchor="middle" font-weight="600">résolution lb://</text>
+<rect x="1237.14" y="329.5" width="125.72000000000001" height="18.5" rx="5" fill="#ffffff" stroke="#64748b" stroke-width="1"/>
+<text x="1300" y="343" font-size="10.5" fill="#64748b" text-anchor="middle" font-weight="600">config au démarrage</text>
+<rect x="537.02" y="815" width="358.96000000000004" height="19" rx="5" fill="#ffffff" stroke="#d97706" stroke-width="1"/>
+<text x="716.5" y="829" font-size="11" fill="#d97706" text-anchor="middle" font-weight="600">REST · PUT /internal/courses/{id}/rating (synchro notes)</text>
+<rect x="613.52" y="867" width="340.48" height="19" rx="5" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="783.76" y="881" font-size="11" fill="#334155" text-anchor="middle" font-weight="600">REST · GET /interactions/{ratings,favorites,views}/me</text>
+<rect x="682.4" y="917" width="352.8" height="19" rx="5" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="858.8" y="931" font-size="11" fill="#334155" text-anchor="middle" font-weight="600">REST · GET /courses + /courses/{id}/skills (cache 60 s)</text>
+<rect x="1365.5" y="815" width="168" height="19" rx="5" fill="#ffffff" stroke="#9333ea" stroke-width="1"/>
+<text x="1449.5" y="829" font-size="11" fill="#9333ea" text-anchor="middle" font-weight="600">gRPC · GetProfile → :9083</text>
+<rect x="1310.1399999999999" y="893" width="87.92" height="19" rx="5" fill="#ffffff" stroke="#1a73e8" stroke-width="1"/>
+<text x="1354.1" y="907" font-size="11" fill="#1a73e8" text-anchor="middle" font-weight="600">HTTPS · JSON</text>
+</svg>
