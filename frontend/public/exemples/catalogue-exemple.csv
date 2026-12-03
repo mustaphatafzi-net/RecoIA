@@ -1,0 +1,7 @@
+titre;description;image;niveau;duree;organisme;format;langue;categorie;prerequis;competences
+Introduction à Kotlin;Les bases du langage Kotlin pour Android et le backend.;https://picsum.photos/seed/kotlin/600/400;debutant;15;Udemy;en ligne;fr;Développement mobile;;Kotlin
+Power BI pour l'analyse de données;Créer des tableaux de bord interactifs à partir de données d'entreprise.;https://picsum.photos/seed/powerbi/600/400;intermediaire;18;Coursera;en ligne;fr;Data science;SQL;Power BI|Statistiques
+Sécurité du cloud;"Protéger une infrastructure cloud : identités, réseaux, chiffrement.";https://picsum.photos/seed/cloudsec/600/400;avance;24;OpenClassrooms;hybride;fr;Cybersécurité;Cloud AWS|Réseaux;Cybersécurité
+LLM et agents IA;Construire des applications avec des grands modèles de langage.;https://picsum.photos/seed/llm/600/400;avance;20;DataCamp;en ligne;en;Intelligence artificielle;Python|Machine Learning;Deep Learning|IA générative
+UX design pour développeurs;Concevoir des interfaces simples et agréables.;https://picsum.photos/seed/ux/600/400;debutant;10;OpenClassrooms;presentiel;fr;Design;;UX design
+Docker pour débutants;Version mise à jour : conteneurs, images et Docker Compose.;;debutant;14;Udemy;en ligne;fr;Cloud et DevOps;;Docker

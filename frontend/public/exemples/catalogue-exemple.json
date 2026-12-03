@@ -1,0 +1,28 @@
+[
+  {
+    "titre": "Rust pour les développeurs",
+    "description": "Programmation système sûre et rapide avec Rust.",
+    "image": "https://picsum.photos/seed/rust/600/400",
+    "niveau": "intermediaire",
+    "duree": 25,
+    "organisme": "Udemy",
+    "format": "en ligne",
+    "langue": "fr",
+    "categorie": "Développement web",
+    "prerequis": ["Java"],
+    "competences": ["Rust"]
+  },
+  {
+    "titre": "MLOps : déployer des modèles",
+    "description": "Mettre un modèle de machine learning en production avec Docker et CI/CD.",
+    "image": "https://picsum.photos/seed/mlops/600/400",
+    "niveau": "avance",
+    "duree": 22,
+    "organisme": "Coursera",
+    "format": "hybride",
+    "langue": "en",
+    "categorie": "Intelligence artificielle",
+    "prerequis": ["Machine Learning", "Docker"],
+    "competences": ["MLOps", "CI/CD"]
+  }
+]
